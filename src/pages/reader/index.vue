@@ -214,13 +214,20 @@ export default {
             }
         }
     },
-    onShow() {
+    // 首次加载由 Vue created 触发（必火）；页面钩子双保险：
+    // methods 同名项供 BasePage 转发，顶层同名项供运行时 $options 直调。
+    created() {
         this.loadBook()
     },
-    onHide() {
-        this.saveProgress()
-    },
+    onShow() { if (this && this.loadBook) this.loadBook() },
+    onHide() { if (this && this.saveProgress) this.saveProgress() },
     methods: {
+        onShow() {
+            this.loadBook()
+        },
+        onHide() {
+            this.saveProgress()
+        },
         paginationConfig() {
             return {
                 width: CONTENT_WIDTH,

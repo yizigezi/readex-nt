@@ -112,10 +112,16 @@ export default {
             return this.browseMode ? this.entries : this.recentBooks
         }
     },
-    onShow() {
+    // 首次加载由 Vue created 触发（必火）；页面钩子双保险：
+    // methods 同名项供 BasePage 转发，顶层同名项供运行时 $options 直调。
+    created() {
         this.refresh()
     },
+    onShow() { if (this && this.refresh) this.refresh() },
     methods: {
+        onShow() {
+            this.refresh()
+        },
         async refresh() {
             this.loading = true
             this.error = ''
